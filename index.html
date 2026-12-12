@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIMIYA · tools of empire, turned earthward</title>
+<meta name="description" content="A concept and ten open tools that take technology built to conquer space and turn it toward the Earth: ecologists, planners, communities and home.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e8b85c' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23e8b85c'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><canvas id="stars"></canvas><div class="ground"></div></div>
+<nav class="nav"><a href="#top" class="brand"><i></i>KIMIYA</a><div class="links"><a href="#concept">Concept</a><a href="#alembic">Alembic</a><a href="#tools">Tools</a><a href="#lineage">Lineage</a><a href="#principles">Principles</a></div></nav>
+
+<header class="hero" id="top">
+  <svg class="arc" id="arc" viewBox="0 0 1000 620" aria-hidden="true">
+    <defs><linearGradient id="arcG" x1="0" x2="1"><stop offset="0" stop-color="#9d8cf0"/><stop offset=".5" stop-color="#e8b85c"/><stop offset="1" stop-color="#86c47e"/></linearGradient></defs>
+    <path id="arcPath" d="M150,560 C250,300 750,300 850,560" fill="none" stroke="url(#arcG)" stroke-width="2" stroke-linecap="round"/>
+    <circle id="arcHead" r="5" fill="#ffe2a0"/>
+    <g id="sprout" transform="translate(850 560)" opacity="0">
+      <path d="M0,0 C-2,-20 -18,-30 -30,-28 C-24,-14 -12,-6 0,-8" fill="#86c47e"/>
+      <path d="M0,-4 C4,-26 22,-38 36,-34 C28,-18 14,-10 0,-12" fill="#5fae6a"/>
+      <path d="M0,0 L0,-14" stroke="#86c47e" stroke-width="2"/>
+      <path d="M0,0 C-6,14 -14,22 -24,30 M0,0 C4,16 2,26 8,40 M0,0 C10,10 20,14 30,24" stroke="#c99a6a" stroke-width="1.4" fill="none" opacity=".8"/>
+    </g>
+    <line x1="0" y1="560" x2="1000" y2="560" stroke="#efe8d822"/>
+  </svg>
+  <div class="hero-copy">
+    <p class="eyebrow">A concept, with ten working tools</p>
+    <h1>KIMIYA</h1>
+    <p class="sub">The tools of empire, <em>turned earthward.</em></p>
+    <p class="lede">Rockets, reconnaissance satellites and life-support systems were built to reach outward and conquer. KIMIYA takes what they learned and brings it home, for ecologists, planners, neighbourhoods and the living ground.</p>
+    <div class="cta"><a class="btn gold" href="#tools">Try the tools</a><a class="btn ghost" href="#concept">Read the concept</a></div>
+  </div>
+</header>
+
+<section class="sec" id="concept">
+  <div class="wrap">
+    <p class="eyebrow">The concept</p>
+    <h2>Kīmiyā is the Persian and Arabic word for <em>alchemy</em>.</h2>
+    <p class="big">In 1105 the Sufi scholar al-Ghazali wrote <i>The Alchemy of Happiness</i>, arguing that the real alchemy isn't lead into gold. It's turning a life toward what matters. KIMIYA applies that to technology. The base metal is the knowledge forged for conquest. The gold is the same knowledge, aimed at care.</p>
+    <div class="lenses">
+      <article class="lens"><span class="lens-k">01 · Robin Hood</span><h3>Redirect the treasury</h3><p>Space and defence budgets are some of the largest pools of research money on Earth. Siphon what they learn, the orbits, sensors, filters and closed loops, into open tools for the people with the smallest budgets.</p></article>
+      <article class="lens"><span class="lens-k">02 · Elysium</span><h3>Reboot the station</h3><p>In <i>Elysium</i> the rich orbit in paradise while Earth decays. At the end the station's code is rewritten so everyone below counts as a citizen, and the healing machines fly down. That's the move: same technology, new beneficiary.</p></article>
+      <article class="lens"><span class="lens-k">03 · Sufi alchemy</span><h3>Transmute, don't destroy</h3><p>The Sufi path doesn't kill the ego. It refines it. KIMIYA doesn't reject space science. It turns the arc of the rocket back toward the ground, so the outward reach ends in a root.</p></article>
+    </div>
+    <div class="polarity">
+      <div class="pole sky-pole"><span>The Father</span><h3>Sky · reach · escape</h3><p>The vertical. Conquest of distance, the flag on another world, the exit plan. Brilliant engineering, aimed away from home.</p></div>
+      <div class="pole-mid"><svg viewBox="0 0 120 160" aria-hidden="true"><path d="M60,10 C100,40 100,120 60,150 C20,120 20,40 60,10Z" fill="none" stroke="#e8b85c" stroke-width="1.5"/><circle cx="60" cy="80" r="10" fill="none" stroke="#e8b85c"/><circle cx="60" cy="80" r="3" fill="#e8b85c"/><path d="M60,10 L60,40 M60,120 L60,150" stroke="#e8b85c" stroke-dasharray="3 3"/></svg><b>transmute</b></div>
+      <div class="pole earth-pole"><span>The Mother</span><h3>Earth · return · tending</h3><p>The horizontal. Gaia, home, soil, the street, the commons. Life support for eight billion, not eight astronauts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="metal">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">The base metal</p>
+      <h2>Where the money points</h2>
+      <p>NASA's 2024 budget was about <b>$24.9 billion</b>. Roughly <b>$7.7 billion</b> went to human exploration (the Moon and Mars programme) and about <b>$2.2 billion</b> to studying Earth. The global space economy passed <b>$570 billion</b> in 2023. KIMIYA isn't against the stars. It asks that every dollar sent up returns something to the ground, open by default.</p>
+      <p class="fine">Figures rounded from NASA's FY2024 operating plan and the Space Foundation's 2024 Space Report.</p>
+    </div>
+    <div class="bars" id="bars" aria-label="NASA 2024 budget, approximate">
+      <div class="bar"><span>Human exploration (Moon, Mars)</span><i style="--w:31%;--c:#9d8cf0"></i><b>$7.7B</b></div>
+      <div class="bar"><span>Space operations (ISS, launch)</span><i style="--w:17%;--c:#7f74c4"></i><b>$4.2B</b></div>
+      <div class="bar"><span>Planetary, astrophysics, heliophysics</span><i style="--w:21%;--c:#6b63a8"></i><b>$5.1B</b></div>
+      <div class="bar earth"><span>Earth science</span><i style="--w:9%;--c:#86c47e"></i><b>$2.2B</b></div>
+      <div class="bar"><span>Everything else</span><i style="--w:22%;--c:#3b3f6e"></i><b>$5.7B</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="precedent">
+  <div class="wrap">
+    <p class="eyebrow">It has happened before</p>
+    <h2>Every transmutation so far</h2>
+    <p class="lede-s">Much of what we use to care for the planet was first paid for by a reach toward the sky or a war. Drag across the line.</p>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<section class="sec" id="alembic">
+  <div class="wrap">
+    <p class="eyebrow">The alembic</p>
+    <h2>Ten tools, forged up there, turned down here</h2>
+    <p class="lede-s">Hover a path to follow one transmutation, from what it was built for in orbit to who it serves on the ground. Click to open the tool.</p>
+    <div class="alembic-wrap"><svg id="alembicSvg" viewBox="0 0 1000 640" role="img" aria-label="Diagram linking ten space technologies to ten earth uses through an alchemical vessel"></svg></div>
+  </div>
+</section>
+
+<section class="sec" id="tools">
+  <div class="wrap">
+    <p class="eyebrow">The tools</p>
+    <h2>Open, in the browser, no account</h2>
+    <p class="lede-s">Each one runs on real open data in any browser, and each is its own open-source repository. Filter by who it's for.</p>
+    <div class="filters" id="filters"></div>
+    <div class="tool-grid" id="toolGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="lineage">
+  <div class="wrap">
+    <p class="eyebrow">Lineage</p>
+    <h2>Mystics, scientists, poets, films</h2>
+    <p class="lede-s">The people and stories this concept stands on, with a feeling more than a doctrine.</p>
+    <div id="lineageList"></div>
+  </div>
+</section>
+
+<section class="sec" id="principles">
+  <div class="wrap">
+    <p class="eyebrow">Principles</p>
+    <h2>Rules for the transmutation</h2>
+    <ol class="principles">
+      <li><b>Downlink everything.</b> Open data, open source, open methods. A tool that needs a licence serves the throne.</li>
+      <li><b>Build for the smallest budget.</b> Runs in a phone browser, on public data, with no account. If a village clinic can't use it, it isn't done.</li>
+      <li><b>Repair over escape.</b> Point the engineering at keeping this world habitable, not at leaving it.</li>
+      <li><b>Credit the old knowledge.</b> Earth walls, carried messages, composted waste and reading the sky are ancestral. The satellites just learned to measure them.</li>
+      <li><b>Ask for a tithe.</b> Every space mission could carry an earthward clause: a share of its budget and code for tools like these.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <p class="closing">There is no planet B.<br><em>But there are thousands of satellites.</em></p>
+    <p class="fine">Built in the open. Each tool is MIT licensed and its own repository. Pull requests, translations and field reports are welcome.</p>
+    <div class="cta center"><a class="btn gold" href="#tools">Pick a tool</a><a class="btn ghost" id="ghAll" href="#tools">Source on GitHub</a></div>
+  </div>
+  <footer>KIMIYA · a concept by Anish Ghosh · data from NASA, ESA/Copernicus, USGS, ECMWF, ISRIC, GBIF, CelesTrak and Open-Meteo, each credited in its tool.</footer>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
