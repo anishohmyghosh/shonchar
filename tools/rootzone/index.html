@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rootzone · KIMIYA</title>
+<meta name="description" content="A free FAO-56 irrigation planner for community gardens and smallholders: when to water, how many litres, and how big a rain tank you need.">
+<link rel="stylesheet" href="kit.css">
+<style>
+.chart{width:100%;height:300px;display:block}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}
+.sched{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.day{border:1px solid var(--line);border-radius:9px;padding:6px;text-align:center;font-size:11px;color:var(--mute);background:var(--panel)}
+.day b{display:block;font:600 13px var(--sans);color:var(--ink)}
+.day.w{border-color:var(--river);background:#6fb7d61a}.day.w b{color:var(--river)}
+.day.r{border-color:#9d8cf0}
+.day.past{opacity:.45}
+@media (max-width:1000px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="k-top"><a class="k-brand" href="https://anishohmyghosh.github.io/kimiya/"><i></i>KIMIYA</a><span class="sep">/</span><h1>Rootzone</h1><span class="sp"></span><a class="k-link" href="https://anishohmyghosh.github.io/kimiya/#tools">All tools</a></header>
+<div class="k-wrap">
+<aside class="k-side">
+  <p class="k-lede">Water your beds by the sky's arithmetic, not by guesswork.</p>
+  <div class="k-forge"><div class="from"><b>Forged for</b>Metering every millilitre to roots in orbit (NASA Veggie, Advanced Plant Habitat), and soil-moisture satellites (SMAP)</div><span class="ar">→</span><div class="to"><b>Turned to</b>Irrigation schedules and rain-tank sizing for gardens and small farms</div></div>
+  <div class="k-h">Garden location</div>
+  <div><input type="text" id="q" placeholder="Search a place" autocomplete="off"></div>
+  <div class="k-h">Examples</div>
+  <div class="k-chips" id="ex"></div>
+  <div class="k-h">What you're growing</div>
+  <div class="k-field"><label>Crop</label><select id="crop"></select></div>
+  <div class="k-field"><label for="age">Days since planting <output for="age"></output></label><input type="range" id="age" min="0" max="200" value="45"></div>
+  <div class="k-field"><label for="area">Bed area <output for="area"></output></label><input type="range" id="area" min="2" max="2000" step="2" value="40" data-suf=" m²"></div>
+  <div class="k-field"><label>Soil</label><select id="soil"><option value="70">Sandy (holds little)</option><option value="140" selected>Loam</option><option value="170">Clay loam</option><option value="200">Clay or rich compost</option></select></div>
+  <div class="k-h">Rain tank</div>
+  <div class="k-field"><label for="roof">Roof draining to tank <output for="roof"></output></label><input type="range" id="roof" min="0" max="500" step="5" value="30" data-suf=" m²"></div>
+  <div class="k-field"><label for="tank">Tank size <output for="tank"></output></label><input type="range" id="tank" min="0" max="20000" step="100" value="1000" data-suf=" L"></div>
+  <div class="k-status" id="st"></div>
+  <details class="k-how"><summary>How it works</summary>
+    <p><b>Reference evapotranspiration (ET₀)</b> comes from Open-Meteo's FAO-56 Penman-Monteith values (forecast and ECMWF models), for the past 30 days and next 14, cross-checked against our own FAO-56 calculation.</p>
+    <p><b>Crop water use</b> ETc = Kc × ET₀, where the crop coefficient Kc follows FAO-56's four growth stages for your crop and planting age.</p>
+    <p><b>Soil bucket:</b> available water = soil holding (mm/m) × root depth. You water when depletion passes the crop's "readily available" fraction p, and refill to field capacity. Rain counts at 80% when over 2 mm. Root depth grows from 30% to the crop's full depth by the end of the development stage; that ramp is Rootzone's own simplification, not part of FAO-56.</p>
+    <p>FAO's own tool for this, CROPWAT, is a 1990s Windows desktop program. This runs on any phone.</p>
+  </details>
+</aside>
+<main class="k-main">
+  <div class="k-stats" id="stats"></div>
+  <div class="k-card"><div class="k-h" style="margin-top:0">Root-zone water, past 30 days and next 14</div><svg class="chart" id="chart" viewBox="0 0 900 300" preserveAspectRatio="none"></svg>
+    <div class="k-legend"><span><i style="background:#86c47e"></i>Soil water available (mm)</span><span><i style="background:#e8b85c"></i>Water-when line</span><span><i style="background:#9d8cf0"></i>Rain</span><span><i style="background:#6fb7d6"></i>You water</span><span><i style="background:#d9774b88"></i>Crop use (ETc)</span></div></div>
+  <div class="two">
+    <div class="k-card"><div class="k-h" style="margin-top:0">Next 14 days</div><div class="sched" id="sched"></div></div>
+    <div class="k-card"><div class="k-h" style="margin-top:0">Your rain tank</div><p class="k-note" id="tankNote"></p></div>
+  </div>
+</main>
+</div>
+<footer class="k-foot">Weather and FAO-56 ET₀: Open-Meteo (ECMWF, DWD, NOAA models). Crop coefficients: FAO Irrigation and Drainage Paper 56. Part of <a href="https://anishohmyghosh.github.io/kimiya/">KIMIYA</a>. MIT licensed.</footer>
+<script src="kit.js"></script>
+<script src="core.js"></script>
+<script>
+const {$, $$, fmt} = K;
+const {CROPS, kcAt, waterBalance} = KCore;
+const EX = [
+  {label:'Havana organopónico', lat:23.11, lon:-82.37, crop:'Lettuce', age:25},
+  {label:'Nairobi kitchen garden', lat:-1.29, lon:36.82, crop:'Beans', age:40},
+  {label:'Dakar market garden', lat:14.72, lon:-17.47, crop:'Onion', age:60},
+  {label:'Detroit urban farm', lat:42.35, lon:-83.05, crop:'Tomato', age:70},
+  {label:'Chennai terrace', lat:13.08, lon:80.27, crop:'Peppers', age:50},
+  {label:'Phoenix desert garden', lat:33.45, lon:-112.07, crop:'Squash', age:30},
+];
+let site = EX[0], wx = null;
+$('#crop').innerHTML = Object.keys(CROPS).map(c => `<option>${c}</option>`).join('');
+$('#crop').value = site.crop; $('#age').value = site.age;
+K.bindRanges(document, calc);
+$('#crop').onchange = $('#soil').onchange = calc;
+K.examples($('#ex'), EX, p => { site = p; $('#q').value = p.label; $('#crop').value = p.crop; $('#age').value = p.age; $('#age').dispatchEvent(new Event('input')); load(); });
+K.placeSearch($('#q'), p => { site = p; load(); });
+
+async function load(){
+  K.status($('#st'), 'Fetching FAO-56 evapotranspiration and rain…');
+  try{
+    const d = await K.json(`https://api.open-meteo.com/v1/forecast?latitude=${site.lat}&longitude=${site.lon}&daily=et0_fao_evapotranspiration,precipitation_sum,temperature_2m_max&past_days=30&forecast_days=14&timezone=auto`);
+    wx = d.daily.time.map((t,i) => ({t, et0:d.daily.et0_fao_evapotranspiration[i] ?? 0, rain:d.daily.precipitation_sum[i] ?? 0, tmax:d.daily.temperature_2m_max[i]}));
+    wx.today = d.daily.time.indexOf(new Date(Date.now() + (d.utc_offset_seconds||0)*1000).toISOString().slice(0,10));
+    if(wx.today < 0) wx.today = 30;
+    K.status($('#st'), `Weather for ${site.label || site.name} (${d.timezone_abbreviation || d.timezone}).`, 'ok'); calc();
+  }catch(e){ K.status($('#st'), 'Weather unavailable: ' + e.message, 'err'); }
+}
+
+function calc(){
+  if(!wx) return;
+  const c = CROPS[$('#crop').value], age = +$('#age').value, area = +$('#area').value, whc = +$('#soil').value;
+  const roof = +$('#roof').value, tankCap = +$('#tank').value;
+  const {rows, dry, firstDry} = waterBalance(wx, wx.today, c, age, {area, whc, roof, tankCap});
+  const fut = rows.slice(wx.today), past = rows.slice(0, wx.today);
+  const futL = fut.reduce((s,r) => s + r.litres, 0), futE = fut.reduce((s,r) => s + r.etc, 0), futR = fut.reduce((s,r) => s + r.rain, 0);
+  const next = fut.find(r => r.litres > 0);
+  $('#stats').innerHTML = `
+    <div class="k-stat"><b style="color:var(--river)">${next ? new Date(next.t + 'T12:00').toLocaleDateString(undefined,{weekday:'short', day:'numeric', month:'short'}) : 'Not needed'}</b><span>next watering</span><small>${next ? fmt(next.litres) + ' L, ' + fmt(next.irr,1) + ' mm deep' : 'rain and soil cover the next 2 weeks'}</small></div>
+    <div class="k-stat"><b>${fmt(futL)} L</b><span>water needed, 14 days</span><small>${fmt(futL/area/14,1)} L/m²/day average</small></div>
+    <div class="k-stat"><b>${fmt(futE)} mm</b><span>crop will drink</span><small>Kc now ${fmt(kcAt(c, age),2)}</small></div>
+    <div class="k-stat"><b>${fmt(futR)} mm</b><span>rain forecast</span><small>next 14 days</small></div>`;
+  $('#sched').innerHTML = fut.map(r => `<div class="day ${r.litres ? 'w' : r.rain > 2 ? 'r' : ''}">${new Date(r.t + 'T12:00').toLocaleDateString(undefined,{weekday:'short', day:'numeric'})}<b>${r.litres ? fmt(r.litres) + ' L' : r.rain > 2 ? '☂ ' + fmt(r.rain) + 'mm' : '–'}</b>${fmt(r.et0,1)} ET₀</div>`).join('');
+  const need = futL, harvest = futR*roof*.85;
+  $('#tankNote').innerHTML = (dry > 0
+    ? `Your ${fmt(tankCap)} L tank (starting half full) runs dry around <b>${new Date(firstDry + 'T12:00').toLocaleDateString(undefined,{day:'numeric', month:'short'})}</b>, about <b>${fmt(dry)} L</b> short over 14 days. `
+    : `Your ${fmt(tankCap)} L tank covers the next two weeks. `) +
+    `Forecast rain on ${roof} m² of roof would add about <b>${fmt(harvest)} L</b>. Over the past 30 days this bed needed <b>${fmt(past.reduce((s,r) => s + r.etc, 0)*area)} L</b> of crop water against <b>${fmt(past.reduce((s,r) => s + r.rain, 0)*roof*.85)} L</b> of harvestable rain. ` +
+    `Mulch cuts surface evaporation by roughly a quarter to a half, the cheapest water you'll ever find.`;
+  draw(rows);
+}
+
+function draw(rows){
+  const s = $('#chart'); s.innerHTML = ''; const W = 900, H = 300, pl = 34, n = rows.length, bw = (W - pl - 6)/n;
+  const mxTop = Math.max(...rows.map(r => r.TAW)) * 1.1 || 50, mxBar = Math.max(10, ...rows.map(r => Math.max(r.rain, r.irr, r.etc)));
+  const top = 190, X = i => pl + i*bw;
+  const Y = v => top - v/mxTop*(top - 12), B = v => v/mxBar*(H - top - 22);
+  K.svg('rect', {x:X(wx.today), y:0, width:W - X(wx.today), height:H, fill:'#e8b85c', opacity:.04}, s);
+  K.svg('text', {x:X(wx.today) + 4, y:12, 'font-size':10, fill:'#e8b85c'}, s).textContent = 'today → forecast';
+  for(let k = 0; k <= 3; k++){ const v = mxTop*k/3; K.svg('line', {x1:pl, x2:W, y1:Y(v), y2:Y(v), stroke:'#2b3060'}, s);
+    K.svg('text', {x:pl - 4, y:Y(v) + 3, 'text-anchor':'end', 'font-size':9, fill:'#6d6a78'}, s).textContent = fmt(v); }
+  let a = '', t = '';
+  rows.forEach((r,i) => { a += `${i ? 'L' : 'M'}${X(i) + bw/2},${Y(r.avail)}`; t += `${i ? 'L' : 'M'}${X(i) + bw/2},${Y(r.TAW - r.RAW)}`; });
+  K.svg('path', {d:a + `L${X(n-1) + bw/2},${top} L${pl + bw/2},${top} Z`, fill:'#86c47e', opacity:.15}, s);
+  K.svg('path', {d:a, fill:'none', stroke:'#86c47e', 'stroke-width':2.2}, s);
+  K.svg('path', {d:t, fill:'none', stroke:'#e8b85c', 'stroke-width':1.3, 'stroke-dasharray':'5 4'}, s);
+  rows.forEach((r,i) => {
+    const y0 = top + 10;
+    if(r.rain > 0) K.svg('rect', {x:X(i) + bw*.12, y:y0, width:bw*.36, height:B(r.rain), fill:'#9d8cf0', rx:1.5}, s);
+    if(r.irr > 0) K.svg('rect', {x:X(i) + bw*.52, y:y0, width:bw*.36, height:B(r.irr), fill:'#6fb7d6', rx:1.5}, s);
+    K.svg('rect', {x:X(i) + bw*.3, y:y0 - B(r.etc)*.5 - 2, width:bw*.4, height:B(r.etc)*.5, fill:'#d9774b', opacity:.55, rx:1}, s);
+    if(i % 7 === 0) K.svg('text', {x:X(i), y:H - 3, 'font-size':9, fill:'#6d6a78'}, s).textContent = r.t.slice(5);
+  });
+}
+$('#q').value = site.label; $('#age').dispatchEvent(new Event('input')); load();
+</script>
+</body>
+</html>
