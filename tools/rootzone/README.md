@@ -2,7 +2,7 @@
 
 > Water your beds by the sky's arithmetic, not by guesswork.
 
-Part of [KIMIYA](https://anishohmyghosh.github.io/kimiya/), tools of empire turned earthward.
+Part of [Shonchar](https://anishohmyghosh.github.io/shonchar/), tools of empire turned earthward.
 
 | Forged for | Turned to |
 |---|---|
@@ -34,7 +34,7 @@ cd rootzone
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-Files: `index.html` (the tool), `kit.css` / `kit.js` (the shared KIMIYA look and helpers).
+Files: `index.html` (the tool), `kit.css` / `kit.js` (the shared Shonchar look and helpers).
 
 ## Data and credits
 

@@ -1,4 +1,4 @@
-/* KIMIYA tool kit: tiny shared helpers. No dependencies. */
+/* Shonchar tool kit: tiny shared helpers. No dependencies. */
 (function(){
   const K = window.K = {};
   K.$ = (s, r=document) => r.querySelector(s);

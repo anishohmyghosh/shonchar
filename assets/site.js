@@ -78,7 +78,7 @@ el('path', {d:'M478,170 L478,232 C400,250 380,300 384,334 C390,402 450,436 500,4
 el('path', {d:'M470,170 L530,170', stroke:'#e8b85c', 'stroke-width':2}, vessel);
 el('ellipse', {cx:500, cy:470, rx:70, ry:9, fill:'none', stroke:'#d9774b', opacity:.5}, vessel);
 [0,1,2].forEach(k => el('path', {d:`M${470 + k*20},492 q6,-10 0,-18 q-6,-8 0,-16`, fill:'none', stroke:'#d9774b', opacity:.5, 'stroke-width':1.3}, vessel));
-const tname = el('text', {x:500, y:346, 'text-anchor':'middle', class:'tname'}, svg); tname.textContent = 'kīmiyā';
+const tname = el('text', {x:500, y:346, 'text-anchor':'middle', class:'tname'}, svg); tname.textContent = 'shonchar';
 const paths = [], nodes = [];
 TOOLS.forEach((t, i) => {
   const xt = 95 + i*(810/(N - 1)), yt = i % 2 ? 108 : 64, yb = i % 2 ? 532 : 576, o = (i - (N - 1)/2)*4.2;
@@ -92,7 +92,7 @@ TOOLS.forEach((t, i) => {
   el('circle', {cx:xt, cy:yb - 14, r:3, fill:'#86c47e'}, a);
   nodes.push(a);
   const on = () => { svg.classList.add('hl'); paths.forEach((p, j) => p.classList.toggle('on', j === i)); nodes.forEach((n, j) => n.classList.toggle('on', j === i)); tname.textContent = t.name; };
-  const off = () => { svg.classList.remove('hl'); paths.forEach(p => p.classList.remove('on')); nodes.forEach(n => n.classList.remove('on')); tname.textContent = 'kīmiyā'; };
+  const off = () => { svg.classList.remove('hl'); paths.forEach(p => p.classList.remove('on')); nodes.forEach(n => n.classList.remove('on')); tname.textContent = 'shonchar'; };
   [a, paths[i]].forEach(x => { x.addEventListener('mouseenter', on); x.addEventListener('mouseleave', off); x.addEventListener('focus', on); x.addEventListener('blur', off); });
 });
 // gentle auto-cycle until the user hovers
@@ -117,7 +117,7 @@ const WHO = ['all','ecologists','planners','community','academics','builders','w
 $('#filters').innerHTML = WHO.map((w, i) => `<button class="chip ${i ? '' : 'on'}" data-w="${w}">${w === 'all' ? 'Everyone' : w[0].toUpperCase() + w.slice(1)}</button>`).join('');
 $$('#filters .chip').forEach(b => b.onclick = () => { $$('#filters .chip').forEach(x => x.classList.toggle('on', x === b));
   $$('.tool').forEach(t => t.classList.toggle('out', b.dataset.w !== 'all' && !t.dataset.who.includes(b.dataset.w))); });
-if(GH_LIVE) $('#ghAll').href = `https://github.com/${GH_USER}?tab=repositories&q=kimiya`; else $('#ghAll').remove();
+if(GH_LIVE) $('#ghAll').href = `https://github.com/${GH_USER}?tab=repositories&q=shonchar`; else $('#ghAll').remove();
 
 /* ── lineage ── */
 $('#lineageList').innerHTML = LINEAGE.map(g => `<div class="lin-g"><h3>${g.g}</h3><div class="lin-row">${g.items.map(x =>

@@ -1,4 +1,4 @@
-/* KIMIYA content: the ten tools, the precedents, the lineage. */
+/* Shonchar content: the ten tools, the precedents, the lineage. */
 window.GH_USER = 'anishohmyghosh';
 window.GH_LIVE = true; // flip to true once the repos are pushed
 window.VERIFIED = ['rootzone']; // tools that passed ~/lab verification
@@ -72,7 +72,7 @@ window.PRECEDENTS = [
 
 window.LINEAGE = [
   {g:'Mystics of transmutation', items:[
-    {n:'Al-Ghazali', w:'Kīmiyā-yi Saʿādat (The Alchemy of Happiness), c. 1105', d:'Argued the true alchemy is not lead into gold but turning the self toward the real. This project takes its name from that book.', u:'https://en.wikipedia.org/wiki/The_Alchemy_of_Happiness'},
+    {n:'Al-Ghazali', w:'Kīmiyā-yi Saʿādat (The Alchemy of Happiness), c. 1105', d:'Argued the true alchemy is not lead into gold but turning the self toward the real. The project began under the name KIMIYA, after this book, and keeps its idea of transformation.', u:'https://en.wikipedia.org/wiki/The_Alchemy_of_Happiness'},
     {n:'Rābiʿa al-ʿAdawiyya', w:'8th-century Basra', d:'The great woman saint of early Sufism: devotion without reward or fear. Care for its own sake.', u:'https://en.wikipedia.org/wiki/Rabia_of_Basra'},
     {n:'Jalāl al-Dīn Rūmī', w:'Masnavi, 13th century', d:'The reed torn from the reed bed, longing to return home. A poetry of descent and return.', u:'https://en.wikipedia.org/wiki/Rumi'},
     {n:'Ibn ʿArabī', w:'Fuṣūṣ al-Ḥikam', d:'Saw the divine in the feminine and creation as constant renewal. Every form is a mirror.', u:'https://en.wikipedia.org/wiki/Ibn_Arabi'},
@@ -109,6 +109,6 @@ window.LINEAGE = [
     {n:'WALL·E', w:'Pixar, 2008', d:'Humanity drifts in a luxury ark. A robot and a seedling bring them home.', u:'https://en.wikipedia.org/wiki/WALL-E'},
     {n:'Nausicaä of the Valley of the Wind', w:'Hayao Miyazaki, 1984', d:'A princess who reads the toxic forest as a healer of soil rather than a threat.', u:'https://en.wikipedia.org/wiki/Nausica%C3%A4_of_the_Valley_of_the_Wind_(film)'},
     {n:'Overview', w:'Planetary Collective, 2012', d:'Short film of astronauts describing the shift of seeing Earth whole.', u:'https://en.wikipedia.org/wiki/Overview_effect'},
-    {n:'Interstellar', w:'Christopher Nolan, 2014', d:'The counter-story, kept here on purpose: farmers abandon a dying Earth for the stars. KIMIYA asks for the opposite ending.', u:'https://en.wikipedia.org/wiki/Interstellar_(film)'},
+    {n:'Interstellar', w:'Christopher Nolan, 2014', d:'The counter-story, kept here on purpose: farmers abandon a dying Earth for the stars. Shonchar asks for the opposite ending.', u:'https://en.wikipedia.org/wiki/Interstellar_(film)'},
   ]},
 ];

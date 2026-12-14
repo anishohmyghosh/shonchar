@@ -1,4 +1,4 @@
-/* KIMIYA tool kit: shared look for every Earthward tool. Copied into each repo by sync-kit.sh */
+/* Shonchar tool kit: shared look for every Earthward tool. Copied into each repo by sync-kit.sh */
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 :root{
   --sky:#0a0c1c; --sky2:#11142b; --panel:#151833; --panel2:#1c2042; --line:#2b3060;
